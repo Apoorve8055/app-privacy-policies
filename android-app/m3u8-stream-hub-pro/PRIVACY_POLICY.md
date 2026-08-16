@@ -13,7 +13,7 @@ distributed on Google Play.
 | **Applies to** | version 2.0 and later |
 | **Developer** | Apoorve Verma |
 | **Contact** | vapoorve@gmail.com |
-| **Policy URL** | https://github.com/Apoorve8055/app-privacy-policies/blob/main/android-app/PRIVACY_POLICY.md |
+| **Policy URL** | https://raw.githubusercontent.com/Apoorve8055/app-privacy-policies/refs/heads/main/android-app/m3u8-stream-hub-pro/PRIVACY_POLICY.md |
 
 This policy covers the Android app only. The browser extension of the same name
 is a separate product with its own policy.
