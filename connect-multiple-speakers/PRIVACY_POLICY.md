@@ -68,7 +68,7 @@ is a URL on that site's server and drawing it would make a network request.
 
 | Where | What | Cleared when |
 | --- | --- | --- |
-| `chrome.storage.local` | Speaker profiles — the device's name as your operating system reports it, whether it is switched on, volume, mute, delay, stereo routing, tone, boost and measured latency — plus the master level, voicing settings, which source you last picked (for a tab, its id and title; for a file, its name), and which release notes you have already dismissed | You uninstall the extension |
+| `chrome.storage.local` | Speaker profiles — the device's name as your operating system reports it, whether it is switched on, volume, mute, delay, stereo routing, tone, boost and measured latency — plus the master level, voicing settings, which source you last picked (for a tab, its id and title; for a file, its name and a counter that changes when you load a different one), and which release notes you have already dismissed | You uninstall the extension |
 | IndexedDB | The audio file you loaded, if any | You clear the source, or uninstall |
 | `chrome.storage.session` | Two things: the id of the extension's own tab, so it never offers to capture itself; and the tab you last clicked the toolbar icon on — its id, its title, when you clicked, and whether capture failed | You close the browser |
 | `sessionStorage` | A note that survives one page reload: the output device ids present before a speaker was connected, when that happened, whether a speaker was arriving, and whether another page has already acted on it — so the mixer reloads once rather than twice | You close the tab |
