@@ -57,8 +57,9 @@ the only tab Chrome will let it capture, and the only tab it can name. It holds
 no host permissions, so it cannot read the content of any page — including that
 one.
 
-The tab's title is read to label it in the source panel. It is not stored,
-aggregated, or transmitted.
+The tab's title is read to label it in the source panel. It is stored, with
+the tab's id, so the tab can be named and put back on air after a reload — see
+the table below. It is never aggregated or transmitted.
 
 The extension deliberately does **not** display tab favicons, because a favicon
 is a URL on that site's server and drawing it would make a network request.
@@ -67,12 +68,18 @@ is a URL on that site's server and drawing it would make a network request.
 
 | Where | What | Cleared when |
 | --- | --- | --- |
-| `chrome.storage.local` | Speaker profiles (volume, mute, delay, tone, measured latency), master level, voicing settings, and which source you last picked — for a tab, its id and title; for a file, its name | You uninstall the extension |
+| `chrome.storage.local` | Speaker profiles — the device's name as your operating system reports it, whether it is switched on, volume, mute, delay, stereo routing, tone, boost and measured latency — plus the master level, voicing settings, and which source you last picked: for a tab, its id and title; for a file, its name | You uninstall the extension |
 | IndexedDB | The audio file you loaded, if any | You clear the source, or uninstall |
-| `chrome.storage.session` | The id of the extension's own tab, so it never offers to capture itself | You close the browser |
-| `sessionStorage` | A short note that survives one page reload, so connecting a speaker reloads the mixer once rather than twice | You close the tab |
+| `chrome.storage.session` | Two things: the id of the extension's own tab, so it never offers to capture itself; and the tab you last clicked the toolbar icon on — its id, its title, when you clicked, and whether capture failed | You close the browser |
+| `sessionStorage` | A note that survives one page reload, listing the output device ids present before a speaker was connected, so the mixer reloads once rather than twice | You close the tab |
+| `localStorage` | A fallback copy of the same settings as `chrome.storage.local`, written only when the extension storage API is unavailable or refuses the write (for example on quota failure) | You uninstall the extension |
 
-All four are local browser storage. None of it is synced to your Google
+Your speaker profiles keep the **name your operating system gives each output**
+— often a personal one, like "Sam's AirPods". It is kept so your settings can be
+re-matched to the right speaker after Chrome rotates its internal device ids. It
+stays on your machine like everything else here.
+
+All five are local browser storage. None of it is synced to your Google
 account, and none of it is readable by this developer or anyone else.
 
 ## External Communications
