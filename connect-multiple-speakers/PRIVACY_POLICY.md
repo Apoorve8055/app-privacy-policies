@@ -68,10 +68,10 @@ is a URL on that site's server and drawing it would make a network request.
 
 | Where | What | Cleared when |
 | --- | --- | --- |
-| `chrome.storage.local` | Speaker profiles — the device's name as your operating system reports it, whether it is switched on, volume, mute, delay, stereo routing, tone, boost and measured latency — plus the master level, voicing settings, and which source you last picked: for a tab, its id and title; for a file, its name | You uninstall the extension |
+| `chrome.storage.local` | Speaker profiles — the device's name as your operating system reports it, whether it is switched on, volume, mute, delay, stereo routing, tone, boost and measured latency — plus the master level, voicing settings, which source you last picked (for a tab, its id and title; for a file, its name), and which release notes you have already dismissed | You uninstall the extension |
 | IndexedDB | The audio file you loaded, if any | You clear the source, or uninstall |
 | `chrome.storage.session` | Two things: the id of the extension's own tab, so it never offers to capture itself; and the tab you last clicked the toolbar icon on — its id, its title, when you clicked, and whether capture failed | You close the browser |
-| `sessionStorage` | A note that survives one page reload, listing the output device ids present before a speaker was connected, so the mixer reloads once rather than twice | You close the tab |
+| `sessionStorage` | A note that survives one page reload: the output device ids present before a speaker was connected, when that happened, whether a speaker was arriving, and whether another page has already acted on it — so the mixer reloads once rather than twice | You close the tab |
 | `localStorage` | A fallback copy of the same settings as `chrome.storage.local`, written only when the extension storage API is unavailable or refuses the write (for example on quota failure) | You uninstall the extension |
 
 Your speaker profiles keep the **name your operating system gives each output**
@@ -86,7 +86,9 @@ account, and none of it is readable by this developer or anyone else.
 
 **None.** The extension makes no network requests of any kind — not to a server
 of ours, not to a third party, not for fonts, not for icons. Everything it
-displays ships inside the package.
+displays ships inside the package. The one outward link is the maker's name in
+the footer; it opens a new tab only if you click it, and nothing is sent unless
+you do.
 
 ## Permissions
 
